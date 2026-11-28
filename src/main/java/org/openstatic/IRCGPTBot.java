@@ -451,6 +451,26 @@ public class IRCGPTBot extends BasicWindow implements Runnable, Consumer<Excepti
         return this.botOptions.optString("systemPreamble", "");
     }
 
+    /** True when the nickname is listed in this bot's botOps (case-insensitive). */
+    public boolean isBotOp(String nickname)
+    {
+        JSONArray botOps = this.botOptions.optJSONArray("botOps");
+        if (botOps == null || nickname == null)
+            return false;
+        for (Object op : botOps)
+        {
+            if (op instanceof String && nickname.equalsIgnoreCase((String) op))
+                return true;
+        }
+        return false;
+    }
+
+    boolean shouldGreet(String nickname)
+    {
+        return this.botOptions.optBoolean("greet", false) && this.botOptions.optBoolean("gptEnabled", true)
+            && !(this.botOptions.optBoolean("doNotGreetBotOps", true) && isBotOp(nickname));
+    }
+
     /** System prompt text telling the model who its bot operators are, or an empty string when none are configured. */
     public String getBotOpsPrompt()
     {
@@ -1165,7 +1185,7 @@ public class IRCGPTBot extends BasicWindow implements Runnable, Consumer<Excepti
             if (!joiner.getNick().equals(botNickname))
             {
                 ChatLog cl = this.getChatLog(channel.getName());
-                if (this.botOptions.optBoolean("greet", false) && this.botOptions.optBoolean("gptEnabled", true))
+                if (shouldGreet(joiner.getNick()))
                 {
                     JSONArray messages = new JSONArray();
                     JSONObject greetCommand = new JSONObject();

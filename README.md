@@ -87,6 +87,7 @@ DO NOT COPY AND PASTE FROM BELOW, the comments i added for clarity are invalid J
             "port": 6667,            // IRC Port
             "secure": false,         // Does this server require a secure connection
             "greet": false,          // Should the bot greet people joining the channel?
+            "doNotGreetBotOps": true, // Skip greetings for users listed in botOps (default true)
             "acceptInvites": true,    // Should the bot accept channel invites?
             "gptEnabled": true,       // Is this bot connected to chatGPT (set to false for api only bot)
             "model": "gpt-3.5-turbo", // ChatGPT model to use

@@ -128,4 +128,24 @@ class BotEditorSettingsTest
         assertEquals(false, method.invoke(bot, "hello rat"));
         assertEquals(false, method.invoke(bot, "hello catcher"));
     }
+    @Test
+    void doNotGreetBotOpsIsOnByDefaultAndCanBeDisabled()
+    {
+        var previous = IRCGPTBotMain.logsFolder;
+        try
+        {
+            IRCGPTBotMain.logsFolder = temporary.toFile();
+            IRCGPTBot bot = new IRCGPTBot("test", new JSONObject().put("enabled", false).put("greet", true)
+                .put("botOps", new JSONArray().put("Operator")));
+            assertTrue(bot.getEditorOptions().getBoolean("doNotGreetBotOps"));
+            assertTrue(bot.shouldGreet("visitor"));
+            assertFalse(bot.shouldGreet("OPERATOR"));
+            bot.botOptions.put("doNotGreetBotOps", false);
+            assertTrue(bot.shouldGreet("operator"));
+            bot.botOptions.put("greet", false);
+            assertFalse(bot.shouldGreet("visitor"));
+        } finally {
+            IRCGPTBotMain.logsFolder = previous;
+        }
+    }
 }

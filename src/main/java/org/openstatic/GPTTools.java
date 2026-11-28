@@ -637,16 +637,7 @@ public class GPTTools
 
     private boolean isBotOp(String nickname)
     {
-        JSONArray botOps = this.bot.getBotOptions().optJSONArray("botOps");
-        if (botOps != null)
-        {
-            for (Object op : botOps)
-            {
-                if (op instanceof String && nickname.equalsIgnoreCase((String) op))
-                    return true;
-            }
-        }
-        return false;
+        return this.bot.isBotOp(nickname);
     }
 
     private static String modeArgument(JSONObject args, String key)

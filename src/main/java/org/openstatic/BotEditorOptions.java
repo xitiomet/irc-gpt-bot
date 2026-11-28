@@ -6,7 +6,7 @@ import org.json.JSONObject;
 
 final class BotEditorOptions
 {
-    static final String[] BOOLEAN_FIELDS = {"acceptInvites", "greet", "privateMessages", "greetPublic", "secure", "gptEnabled", "enabled"};
+    static final String[] BOOLEAN_FIELDS = {"acceptInvites", "greet", "privateMessages", "greetPublic", "doNotGreetBotOps", "secure", "gptEnabled", "enabled"};
     static final String[] TEXT_FIELDS = {"server", "nickname", "user", "realName", "operatorName", "definitionServer", "modelsApiUrl", "responsesApiUrl"};
     static final String[] NUMBER_FIELDS = {"port", "contextDepth", "followUpSeconds", "replyCooldownSeconds", "openQuestionSeconds", "maxToolRounds"};
     static final String[] SECRET_FIELDS = {"password", "operatorPassword"};
@@ -101,7 +101,7 @@ final class BotEditorOptions
             .put("port", 6667).put("contextDepth", launching ? 15 : 5).put("followUpSeconds", 120).put("replyCooldownSeconds", 15)
             .put("openQuestionSeconds", 60).put("maxToolRounds", 5);
         for (String field : BOOLEAN_FIELDS)
-            options.put(field, Set.of("enabled", "gptEnabled").contains(field)
+            options.put(field, Set.of("enabled", "gptEnabled", "doNotGreetBotOps").contains(field)
                 || (launching && Set.of("acceptInvites", "greet", "greetPublic", "privateMessages").contains(field)));
         for (String field : new String[] {"ignore", "aliases", "botOps"})
             options.put(field, new JSONArray());

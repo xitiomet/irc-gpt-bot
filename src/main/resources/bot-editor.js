@@ -3,7 +3,7 @@ var busy = false;
 var savedState = '';
 var launching = !getParameterByName('id');
 var manualModel = false;
-var booleanFields = ['acceptInvites', 'greet', 'privateMessages', 'greetPublic', 'secure', 'gptEnabled', 'enabled'];
+var booleanFields = ['acceptInvites', 'greet', 'privateMessages', 'greetPublic', 'doNotGreetBotOps', 'secure', 'gptEnabled', 'enabled'];
 var textFields = ['server', 'nickname', 'user', 'realName', 'operatorName', 'definitionServer', 'modelsApiUrl', 'responsesApiUrl'];
 var numberFields = ['port', 'contextDepth', 'followUpSeconds', 'replyCooldownSeconds', 'openQuestionSeconds', 'maxToolRounds'];
 
